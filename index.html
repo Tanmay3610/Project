@@ -3,58 +3,173 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
 <title>Little Moments, Endless Feelings ❤️</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
+
+*{
+  box-sizing:border-box;
+}
+
 body {
   margin: 0;
   font-family: 'Outfit', sans-serif;
-  background: linear-gradient(135deg, #fff1f5, #ffe4e6, #fff);
-  color: #4b5563;
+
+  background:
+    radial-gradient(circle at top left, rgba(255,182,193,0.15), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(244,63,94,0.12), transparent 35%),
+    linear-gradient(135deg, #14070c, #2a0f18, #12070d);
+
+  color: #f3f4f6;
   overflow-x: hidden;
+  position: relative;
+}
+
+/* SMOKY OVERLAY */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+}
+
+body::before {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.06), transparent 25%),
+    radial-gradient(circle at 80% 60%, rgba(255,255,255,0.05), transparent 30%),
+    radial-gradient(circle at 50% 80%, rgba(255,192,203,0.08), transparent 30%);
+
+  filter: blur(90px);
+
+  animation: smokeMove 18s ease-in-out infinite alternate;
+}
+
+body::after {
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(6px);
+}
+
+/* FLOATING SMOKE BLOBS */
+
+.smoke {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.18;
+  z-index: -1;
+  animation: floatSmoke 18s infinite alternate ease-in-out;
+}
+
+.smoke1 {
+  width: 320px;
+  height: 320px;
+  background: #fb7185;
+  top: 10%;
+  left: -5%;
+}
+
+.smoke2 {
+  width: 260px;
+  height: 260px;
+  background: #f472b6;
+  bottom: 10%;
+  right: 0%;
+  animation-duration: 22s;
+}
+
+.smoke3 {
+  width: 240px;
+  height: 240px;
+  background: #ffffff;
+  top: 40%;
+  left: 40%;
+  opacity: 0.05;
+}
+
+@keyframes floatSmoke {
+  from {
+    transform: translateY(0px) translateX(0px);
+  }
+
+  to {
+    transform: translateY(-40px) translateX(20px);
+  }
+}
+
+@keyframes smokeMove {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(1);
+  }
+
+  100% {
+    transform: translateY(-20px) translateX(10px) scale(1.1);
+  }
 }
 
 /* HEADER */
+
 header {
   text-align: center;
-  padding: 60px 20px;
+  padding: 70px 20px;
   position: relative;
 }
 
 header h1 {
   font-family: 'Playfair Display', serif;
-  font-size: 3.8rem;
-  color: #be123c;
+  font-size: 4rem;
+  color: #fff1f2;
+
+  text-shadow:
+    0 0 10px rgba(255,255,255,0.1),
+    0 0 30px rgba(251,113,133,0.35);
 }
 
 header p {
-  opacity: 0.7;
+  opacity: 0.75;
+  color: rgba(255,255,255,0.7);
+  font-size: 1rem;
+  letter-spacing: 1px;
 }
 
 /* SCROLL HINT */
+
 .scroll-hint {
   position: absolute;
   bottom: 10px;
   right: 40px;
   font-size: 22px;
-  color: #fb7185;
+  color: #fda4af;
   opacity: 0.8;
   animation: arrowMove 1.2s infinite ease-in-out;
 }
 
 @keyframes arrowMove {
-  0% { transform: translateX(0); }
-  50% { transform: translateX(8px); }
-  100% { transform: translateX(0); }
+
+  0% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(8px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
 }
 
 /* TIMELINE */
+
 .timeline {
   display: flex;
   gap: 40px;
-  padding: 50px;
+  padding: 60px 50px 80px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
 }
@@ -62,24 +177,39 @@ header p {
 .timeline::-webkit-scrollbar {
   height: 6px;
 }
+
 .timeline::-webkit-scrollbar-thumb {
-  background: #fb7185;
-  border-radius: 10px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 20px;
 }
 
 /* CARD */
+
 .card {
-  min-width: 300px;
+  min-width: 320px;
+  max-width: 320px;
+
   scroll-snap-align: center;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  border-radius: 20px;
-  padding: 25px;
-  box-shadow: 0 10px 30px rgba(255, 105, 135, 0.2);
-  transition: all 0.4s ease;
+
+  background: rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(18px);
+
+  border-radius: 24px;
+
+  padding: 28px;
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.35),
+    0 0 30px rgba(255,105,135,0.12);
+
+  transition: all 0.5s ease;
+
   opacity: 0;
+
   transform: translateY(50px);
-  border: 1px solid rgba(255, 182, 193, 0.3);
 }
 
 .card.show {
@@ -88,123 +218,219 @@ header p {
 }
 
 .card:hover {
-  transform: scale(1.05);
-  box-shadow: 0 15px 40px rgba(255, 105, 135, 0.3);
+
+  transform: scale(1.05) translateY(-5px);
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.45),
+    0 0 50px rgba(255,105,135,0.2);
 }
 
-/* HEADINGS */
+/* TEXT */
+
 .card h3 {
   font-family: 'Playfair Display', serif;
   font-size: 1.6rem;
-  color: #9f1239;
+  color: #fff1f2;
+  margin-bottom: 10px;
 }
 
 .date {
   font-size: 0.75rem;
-  color: #fb7185;
-  margin-bottom: 8px;
+  color: #fda4af;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
 }
 
 .card p {
   font-size: 1rem;
-  line-height: 1.7;
-  color: #6b7280;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.78);
 }
 
 /* HEARTS */
+
 .heart {
   position: fixed;
   bottom: -20px;
-  color: #fb7185;
+  color: rgba(255,255,255,0.7);
   opacity: 0.6;
   animation: floatUp 8s linear infinite;
+  pointer-events: none;
 }
 
 @keyframes floatUp {
+
   to {
     transform: translateY(-110vh);
     opacity: 0;
   }
 }
 
-/* FINAL */
+/* FINAL SECTION */
+
 .final {
   text-align: center;
-  padding: 100px 20px;
+  padding: 120px 20px;
 }
 
 .final h2 {
-  color: #be123c;
+  color: #fff1f2;
+  font-size: 2rem;
+
+  text-shadow:
+    0 0 10px rgba(255,255,255,0.1),
+    0 0 25px rgba(251,113,133,0.3);
 }
 
 .reveal-btn {
-  padding: 12px 22px;
-  background: linear-gradient(135deg, #fb7185, #f43f5e);
+
+  margin-top: 20px;
+
+  padding: 14px 26px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(251,113,133,0.9),
+      rgba(244,63,94,0.85)
+    );
+
   border: none;
-  border-radius: 30px;
+
+  border-radius: 40px;
+
   cursor: pointer;
+
   color: white;
+
   font-weight: 500;
-  box-shadow: 0 5px 15px rgba(244, 63, 94, 0.4);
-  transition: all 0.3s ease;
+
+  letter-spacing: 0.5px;
+
+  backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 5px 20px rgba(244,63,94,0.3);
+
+  transition: all 0.35s ease;
 }
 
 .reveal-btn:hover {
+
   transform: scale(1.08);
-  box-shadow: 0 8px 25px rgba(244, 63, 94, 0.5);
+
+  box-shadow:
+    0 10px 35px rgba(244,63,94,0.45);
 }
 
 .letter {
-  margin-top: 30px;
-  max-width: 600px;
+
+  margin-top: 35px;
+
+  max-width: 650px;
+
   margin-inline: auto;
+
   opacity: 0;
+
   transition: opacity 1s;
-  background: rgba(255,255,255,0.6);
-  padding: 20px;
-  border-radius: 15px;
+
+  background: rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(14px);
+
+  padding: 30px;
+
+  border-radius: 22px;
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  color: rgba(255,255,255,0.85);
+
+  line-height: 1.9;
+
+  box-shadow:
+    0 10px 35px rgba(0,0,0,0.3);
 }
 
 .letter.show {
   opacity: 1;
 }
+
+/* MOBILE */
+
+@media(max-width: 768px){
+
+  header h1{
+    font-size: 2.8rem;
+  }
+
+  .timeline{
+    padding: 40px 20px 60px;
+  }
+
+  .card{
+    min-width: 280px;
+    max-width: 280px;
+  }
+}
+
 </style>
 </head>
 
 <body>
 
+<!-- SMOKE BLOBS -->
+
+<div class="smoke smoke1"></div>
+<div class="smoke smoke2"></div>
+<div class="smoke smoke3"></div>
+
+<!-- HEADER -->
+
 <header>
+
   <h1>Little Moments, Endless Feelings ❤️</h1>
+
   <p>Scroll sideways… this is our journey</p>
+
   <div class="scroll-hint" id="scrollHint">👉</div>
+
 </header>
+
+<!-- TIMELINE -->
 
 <section class="timeline">
 
   <div class="card">
     <div class="date">📅 Feb 14, 2026 • first meeting</div>
     <h3>It started here ✨</h3>
+
     <p>
-      I can’t forget this day ❤️ — it feels like ages ago ⏳.  
+      I can’t forget this day ❤️ — it feels like ages ago ⏳.
       Strange how the person I was most nervous around 😅 slowly became the one I feel happiest with 😊.
     </p>
   </div>
 
   <div class="card">
-    <div class="date">📅 Mar 4, 2026 •  Holi + first call</div>
+    <div class="date">📅 Mar 4, 2026 • Holi + first call</div>
     <h3>That Holi day 🎨📞</h3>
+
     <p>
-       The day I wished you Holi for the first time…  
-    and we had our very first call.  
-    Something about that day just felt right 😊.
+      The day I wished you Holi for the first time…
+      and we had our very first call.
+      Something about that day just felt right 😊.
     </p>
   </div>
 
   <div class="card">
     <div class="date">📅 Mar 8, 2026 • first text</div>
     <h3>That first message 💬</h3>
+
     <p>
-      I remember this clearly 🧠 — I had no idea you were talking about India winning the match 🏏,  
+      I remember this clearly 🧠 —
+      I had no idea you were talking about India winning the match 🏏,
       but I liked that you were the one who texted first 😊📩.
     </p>
   </div>
@@ -212,19 +438,22 @@ header p {
   <div class="card">
     <div class="date">📅 Mar 15, 2026 • it became real</div>
     <h3>It became real 🤍</h3>
+
     <p>
-      A big day for us 🎉 —  
-      the day it all started to feel a little more real… we were rokafied 💫.
+      A big day for us 🎉 —
+      the day it all started to feel a little more real…
+      we were rokafied 💫.
     </p>
   </div>
 
   <div class="card">
     <div class="date">📅 Mar 16, 2026 • first date</div>
     <h3>Hotel Broadway 🍽️</h3>
+
     <p>
-      A little awkward 😅, a little quiet 🤐… but nice in its own way 🙂.  
-      And then our first kulfi together 🍨❤️.  
-      You offered me your pineapple kulfi 🍍 — I was too clueless 😬 to return the gesture.  
+      A little awkward 😅, a little quiet 🤐… but nice in its own way 🙂.
+      And then our first kulfi together 🍨❤️.
+      You offered me your pineapple kulfi 🍍 — I was too clueless 😬 to return the gesture.
       Still regret that a little 😅.
     </p>
   </div>
@@ -232,17 +461,20 @@ header p {
   <div class="card">
     <div class="date">📅 Mar 19, 2026 • your first visit</div>
     <h3>The yellow dress 🌼</h3>
+
     <p>
-      I still remember that yellow dress 💛.  
-      It suited you so well — I still admire it 😊.
+      That yellow dress 💛.
+      You looked effortlessly beautiful. 
+      Some moments stay in your head longer than they should… that was one of them ❤️
     </p>
   </div>
 
   <div class="card">
     <div class="date">📅 Mar 21, 2026 • first call</div>
     <h3>54 seconds 📞</h3>
+
     <p>
-      I still remember that 54-second call ⏱️…  
+      I still remember that 54-second call ⏱️…
       probably the most awkward 😅 I’ve ever been.
     </p>
   </div>
@@ -250,8 +482,9 @@ header p {
   <div class="card">
     <div class="date">📅 Mar 31, 2026 • our constitution</div>
     <h3>Our little republic 📝</h3>
+
     <p>
-      The day we wrote our own little constitution 📜…  
+      The day we wrote our own little constitution 📜…
       and somehow made our own Republic Day 🇮🇳✨.
     </p>
   </div>
@@ -259,9 +492,10 @@ header p {
   <div class="card">
     <div class="date">📅 Apr 4, 2026 • I said it</div>
     <h3>Saying it out loud 💭</h3>
+
     <p>
-      One of the most nervous moments 😬 for me —  
-      telling you I like talking to you 😊.  
+      One of the most nervous moments 😬 for me —
+      telling you I like talking to you 😊.
       It just felt right 💫.
     </p>
   </div>
@@ -269,85 +503,146 @@ header p {
   <div class="card">
     <div class="date">📅 Apr 9, 2026 • video call</div>
     <h3>That short video call 🎥</h3>
+
     <p>
-      I didn’t really want it to end ⏳.  
-      And you looked really nice — as always 😊💛.
+      I don’t remember much of what we talked about 😅…
+      but I do remember not wanting to cut the call 😊
     </p>
   </div>
 
   <div class="card">
     <div class="date">📅 Apr 10, 2026 • best compliment</div>
     <h3>You called me cute 😊</h3>
+
     <p>
-      Safe to say I was on top of the world 🌍✨.  
-      Still one of my favorite compliments 💬, from one of my favourite person 😊.
+      Safe to say I was on top of the world 🌍✨.
+      Still one of my favorite compliments 💬,
+      from one of my favourite person 😊. 
+      Pretty sure I replayed that moment in my head way more than necessary 😅✨
     </p>
   </div>
 
-   <div class="card">
+  <div class="card">
     <div class="date">📅 Apr 20, 2026 • your big win</div>
     <h3>A proud moment 🎉</h3>
+
     <p>
       The day you got your job 💼✨.
-I don’t think I’ve ever felt this happy for someone else 😊.
-You truly deserved it 🤍.
+      I don’t think I’ve ever felt this happy for someone else 😊.
+      You truly deserved it 🤍.
+    </p>
+  </div>
+  
+  <div class="card">
+    <div class="date">📅 May 20, 2026 • A small promotion</div>
+    <h3>This one felt earned 💫</h3>
+
+    <p>
+      Somewhere between “us” happening ✨
+and life moving fast… I became Senior Software Developer 😊🚀
     </p>
   </div>
 
 </section>
 
+<!-- FINAL LETTER -->
+
 <section class="final">
+
   <h2>Wait… one more thing 💌</h2>
-  <button class="reveal-btn" onclick="revealLetter()">Click Me</button>
+
+  <button class="reveal-btn" onclick="revealLetter()">
+    Click Me
+  </button>
 
   <div class="letter" id="letter">
+
     <p>
-     I didn’t expect any of this…
-but I’m really glad I get to go through it with you 😊.
+      I didn’t expect any of this…
+      but I’m really glad I get to go through it with you 😊.
       <br><br>
       And that feels nice 🤍.
     </p>
+
   </div>
+
 </section>
 
 <script>
+
+/* CARD REVEAL */
+
 const cards = document.querySelectorAll('.card');
-const timeline = document.querySelector('.timeline');
-const hint = document.getElementById('scrollHint');
 
 const observer = new IntersectionObserver(entries => {
+
   entries.forEach(entry => {
+
     if (entry.isIntersecting) {
       entry.target.classList.add('show');
     }
+
   });
+
 }, { threshold: 0.3 });
 
 cards.forEach(card => observer.observe(card));
 
+/* SCROLL HINT */
+
+const timeline = document.querySelector('.timeline');
+
+const hint = document.getElementById('scrollHint');
+
 timeline.addEventListener('scroll', () => {
-  const maxScroll = timeline.scrollWidth - timeline.clientWidth;
+
+  const maxScroll =
+    timeline.scrollWidth - timeline.clientWidth;
+
   if (timeline.scrollLeft >= maxScroll - 10) {
     hint.style.opacity = 0;
   } else {
     hint.style.opacity = 0.7;
   }
+
 });
 
+/* FLOATING PARTICLES */
+
 setInterval(() => {
+
   const heart = document.createElement('div');
+
   heart.classList.add('heart');
-  heart.innerText = '❤';
-  heart.style.left = Math.random() * 100 + 'vw';
-  heart.style.fontSize = (Math.random() * 10 + 8) + 'px';
+
+  const symbols = ['✦', '❥', '♥'];
+
+  heart.innerText =
+    symbols[Math.floor(Math.random() * symbols.length)];
+
+  heart.style.left =
+    Math.random() * 100 + 'vw';
+
+  heart.style.fontSize =
+    (Math.random() * 12 + 10) + 'px';
+
   document.body.appendChild(heart);
 
-  setTimeout(() => heart.remove(), 8000);
+  setTimeout(() => {
+    heart.remove();
+  }, 8000);
+
 }, 1500);
 
+/* LETTER */
+
 function revealLetter() {
-  document.getElementById("letter").classList.add("show");
+
+  document
+    .getElementById("letter")
+    .classList.add("show");
 }
+
 </script>
 
 </body>
