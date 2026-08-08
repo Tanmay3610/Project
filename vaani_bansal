@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Vaani Bansal — Wellness ritual, Panchkarma and Acuphysio therapies in Shastri Nagar, Meerut.">
+<title>Vaani Bansal | Holistic Wellness</title>
+<style>
+:root{
+  --green:#145b52;--green2:#0d493f;--mint:#e6f1ed;--cream:#f7f4ed;
+  --gold:#bd8d3d;--ink:#19332f;--muted:#687873;--white:#fff;
+  --line:rgba(25,51,47,.12);--shadow:0 24px 70px rgba(25,51,47,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+.container{width:min(1140px,92%);margin:auto}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;height:76px;transition:.25s}
+.nav.scrolled{background:rgba(247,244,237,.92);backdrop-filter:blur(15px);box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;font-weight:850}
+.logo-icon{height:43px;width:43px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:21px}
+.logo small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.links{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:750}
+.links a:hover{color:var(--green)}
+.menu{display:none;border:0;background:none;font-size:26px;color:var(--ink)}
+
+.hero{padding:150px 0 95px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;z-index:-1}
+.hero:before{width:500px;height:500px;background:#dcece6;right:-220px;top:50px}
+.hero:after{width:300px;height:300px;background:#efe0bf;left:-170px;bottom:-180px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--green);padding:8px 13px;border-radius:100px;text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:900}
+.tag i{height:7px;width:7px;background:var(--gold);border-radius:50%}
+h1{font-size:clamp(46px,6.5vw,78px);line-height:1;letter-spacing:-.06em;margin:22px 0}
+h1 span{color:var(--green)}
+.hero p{max-width:650px;color:var(--muted);font-size:18px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}
+.btn{border:0;border-radius:14px;padding:13px 18px;font-weight:850;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:var(--green);color:#fff;box-shadow:0 12px 25px rgba(20,91,82,.2)}
+.secondary{background:#fff;border:1px solid var(--line)}
+.hero-card{background:#fff;border:1px solid var(--line);border-radius:30px;padding:22px;box-shadow:var(--shadow);position:relative}
+.hero-card:before{content:"✦";position:absolute;right:27px;top:22px;color:var(--gold);font-size:22px}
+.hero-symbol{height:185px;border-radius:20px;overflow:hidden;position:relative;background:#e8efeb}
+.hero-symbol:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,48,42,.28))}
+.hero-symbol img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-card h3{font-size:21px;margin:17px 0 5px}
+.current-role{color:var(--green)!important;font-weight:800;margin-bottom:7px!important}
+.hero-card p{font-size:14px}
+.credentials{display:grid;gap:9px;margin-top:18px}
+.credentials div{background:#f8faf9;border-radius:11px;padding:9px 12px;font-size:12px;font-weight:800}
+
+.info-bar{background:var(--green);color:#fff}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.info{padding:24px 20px;display:flex;gap:13px;align-items:center;border-right:1px solid rgba(255,255,255,.14)}
+.info:last-child{border:0}
+.info-icon{height:42px;width:42px;border-radius:13px;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.info strong{display:block}.info span{font-size:12px;opacity:.72}
+
+.section{padding:100px 0}
+.kicker{font-size:11px;color:var(--green);font-weight:900;text-transform:uppercase;letter-spacing:.15em}
+.section-title{font-size:clamp(35px,4.5vw,54px);line-height:1.05;letter-spacing:-.05em;margin:10px 0 14px}
+.section-desc{color:var(--muted);max-width:700px}
+.section-head{margin-bottom:40px}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}
+.filter{border:1px solid var(--line);background:#fff;border-radius:100px;padding:9px 15px;color:var(--muted);font-weight:800;cursor:pointer}
+.filter.active,.filter:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.therapy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:23px;min-height:175px;transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 17px 40px rgba(25,51,47,.09)}
+.icon{height:42px;width:42px;background:var(--mint);border-radius:13px;display:grid;place-items:center;color:var(--green);font-weight:900;margin-bottom:17px}
+.card h3{font-size:19px;margin-bottom:5px}
+.card p{font-size:13px;color:var(--muted)}
+
+.concerns{background:#eaf2ee}
+.concern-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.concern{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px 19px;display:flex;align-items:center;gap:12px;font-weight:750}
+.check{width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;flex:none}
+
+.credentials-section{background:#fff}
+.credentials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.credential{border:1px solid var(--line);border-radius:22px;padding:28px;background:#fcfdfc}
+.current-position{display:flex;align-items:flex-start;gap:18px;background:var(--mint);border:1px solid rgba(20,91,82,.12);border-radius:22px;padding:22px 24px;margin-bottom:20px;max-width:850px}
+.position-icon{width:44px;height:44px;flex:0 0 auto;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:20px}
+.current-position h3{font-size:21px;margin:6px 0 5px}
+.current-position p{font-size:13px;color:var(--muted)}
+.credential-num{font-size:12px;color:var(--gold);font-weight:900;letter-spacing:.1em}
+.credential h3{margin:9px 0 5px}.credential p{font-size:13px;color:var(--muted)}
+
+.visit{background:var(--ink);color:#fff;border-radius:34px;padding:55px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.visit .kicker{color:#b8d8cf}.visit p{color:rgba(255,255,255,.7);margin-top:10px}
+.visit-card{background:#fff;color:var(--ink);border-radius:23px;padding:23px}
+.row{display:flex;gap:13px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row b{font-size:13px;display:block}.row span{font-size:13px;color:var(--muted)}
+
+.faq{max-width:800px}
+details{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:850}
+details p{font-size:13px;color:var(--muted);padding-top:9px}
+
+footer{padding:35px 0;text-align:center;color:var(--muted);font-size:12px}
+
+.top{display:none;position:fixed;right:20px;bottom:20px;border:0;background:var(--green);color:#fff;border-radius:13px;width:42px;height:42px;z-index:30;cursor:pointer}
+.top.show{display:block}
+
+@media(max-width:850px){
+ .links{display:none;position:absolute;top:70px;left:4%;right:4%;background:#fff;border-radius:18px;padding:12px;box-shadow:0 20px 45px rgba(0,0,0,.1);flex-direction:column;align-items:stretch}
+ .links.open{display:flex}.links a{padding:9px 12px}.menu{display:block}
+ .hero{padding-top:120px}.hero-grid,.visit{grid-template-columns:1fr}.therapy-grid,.credentials-grid{grid-template-columns:1fr 1fr}
+ .info-grid{grid-template-columns:1fr}.info{border-right:0;border-bottom:1px solid rgba(255,255,255,.14)}
+}
+@media(max-width:560px){
+ .mini-gallery{grid-template-columns:1fr 1fr}.mini-gallery figure{height:130px}.mini-gallery figure:first-child{grid-column:span 2}
+ .therapy-grid,.credentials-grid,.concern-grid{grid-template-columns:1fr}
+ .section{padding:70px 0}.visit{padding:35px 24px}.hero-card{padding:22px}
+}
+
+.mini-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px}
+.mini-gallery figure{height:180px;margin:0;position:relative;overflow:hidden;border-radius:18px;background:#dfe9e4;border:1px solid var(--line)}
+.mini-gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.mini-gallery figure:hover img{transform:scale(1.04)}
+.mini-gallery figcaption{position:absolute;left:11px;bottom:11px;background:rgba(255,255,255,.9);backdrop-filter:blur(7px);padding:6px 9px;border-radius:9px;font-size:10px;font-weight:850}
+@media(max-width:850px){.mini-gallery{grid-template-columns:repeat(3,1fr)}.mini-gallery figure{height:145px}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="#home"><span class="logo-icon">✦</span><span>Vaani Bansal<small>Holistic Wellness</small></span></a>
+    <nav class="links" id="links">
+      <a href="#therapies">Therapies</a>
+      <a href="#concerns">Concerns</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#visit">Visit</a>
+      
+    </nav>
+    <button class="menu" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<main id="home">
+<section class="hero">
+ <div class="container hero-grid">
+  <div>
+   <div class="tag"><i></i> Acupressure • Panchkarma • Acuphysio</div>
+   <h1>Wellness through <span>personalised care.</span></h1>
+   <p>Discover a wide variety of traditional wellness and physiotherapy-oriented therapies offered by Vaani Bansal in Shastri Nagar, Meerut.</p>
+   <div class="buttons">
+    <a class="btn primary" href="#visit">View location & directions →</a>
+    <a class="btn secondary" href="#therapies">Explore therapies</a>
+   </div>
+  </div>
+  <div class="hero-card">
+   <div class="hero-symbol">
+    <img src="https://lirp.cdn-website.com/1dcfbf7a/dms3rep/multi/opt/Screenshot%2B2024-12-14%2B114859-640w.png"
+         alt="Serene wellness space"
+         loading="eager">
+  </div></div>
+   <div class="credentials">
+    <div>✦ Holistic wellness & physiotherapy</div>
+    <div>✦ Personalised therapy approach</div>
+    <div>✦ Meerut practice</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="info-bar">
+ <div class="container info-grid">
+  <div class="info"><div class="info-icon">₹</div><div><strong>₹200</strong><span>Consultation fee</span></div></div>
+  <div class="info"><div class="info-icon">◷</div><div><strong>04 PM – 07 PM</strong><span>Consultation timing</span></div></div>
+  <div class="info"><div class="info-icon">⌖</div><div><strong>Meerut</strong><span>Shastri Nagar</span></div></div>
+ </div>
+</section>
+
+<section class="section" id="therapies">
+ <div class="container">
+  <div class="section-head"><div class="kicker">Therapies offered</div><h2 class="section-title">Explore the available therapies.</h2><p class="section-desc">The therapy menu below is recreated from the supplied advertisement and grouped into its three major categories.</p></div>
+  <div class="filters">
+   <button class="filter active" data-filter="all">All</button>
+   <button class="filter" data-filter="acupressure">Acupressure</button>
+   <button class="filter" data-filter="panchkarma">Panchkarma</button>
+   <button class="filter" data-filter="acuphysio">Acuphysio</button>
+  </div>
+  <div class="therapy-grid">
+   <article class="card" data-cat="acupressure"><div class="icon">M</div><h3>Magnet Therapy</h3><p>Listed under the Acupressure offerings.</p></article>
+   <article class="card" data-cat="acupressure"><div class="icon">C</div><h3>Colour Therapy</h3><p>Listed under the Acupressure offerings.</p></article>
+   <article class="card" data-cat="acupressure"><div class="icon">S</div><h3>Seed Therapy</h3><p>Listed under the Acupressure offerings.</p></article>
+   <article class="card" data-cat="panchkarma"><div class="icon">SH</div><h3>Shirodhara</h3><p>Traditional Panchkarma therapy listed in the advertisement.</p></article>
+   <article class="card" data-cat="panchkarma"><div class="icon">K</div><h3>Katibasti</h3><p>Traditional Panchkarma therapy listed in the advertisement.</p></article>
+   <article class="card" data-cat="panchkarma"><div class="icon">J</div><h3>Jaanubasti</h3><p>Traditional Panchkarma therapy listed in the advertisement.</p></article>
+   <article class="card" data-cat="panchkarma"><div class="icon">G</div><h3>Grivabasti</h3><p>Traditional Panchkarma therapy listed in the advertisement.</p></article>
+   <article class="card" data-cat="panchkarma"><div class="icon">N</div><h3>Nasya</h3><p>Traditional Panchkarma therapy listed in the advertisement.</p></article>
+   <article class="card" data-cat="panchkarma"><div class="icon">P</div><h3>Potli Massage</h3><p>Wellness ambience listed in the advertisement.</p></article>
+   <article class="card" data-cat="panchkarma"><div class="icon">F</div><h3>Fomentation</h3><p>Therapeutic fomentation listed in the advertisement.</p></article>
+   <article class="card" data-cat="acuphysio"><div class="icon">E</div><h3>Physical Exercise</h3><p>Exercise-based therapy listed under Acuphysio.</p></article>
+   <article class="card" data-cat="acuphysio"><div class="icon">T</div><h3>T.E.N.S Therapy</h3><p>Electrical stimulation therapy listed under Acuphysio.</p></article>
+   <article class="card" data-cat="acuphysio"><div class="icon">U</div><h3>Ultrasonic Therapy</h3><p>Ultrasound therapy listed under Acuphysio.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section concerns" id="concerns">
+ <div class="container">
+  <div class="section-head"><h2 class="section-title">Support for a range of concerns.</h2><p class="section-desc">The original advertisement mentions these conditions and concerns. A consultation should determine whether a particular therapy is appropriate.</p></div>
+  <div class="concern-grid">
+   <div class="concern"><span class="check">✓</span>Cervical Spondylitis</div>
+   <div class="concern"><span class="check">✓</span>Sciatica</div>
+   <div class="concern"><span class="check">✓</span>Muscle Pain</div>
+   <div class="concern"><span class="check">✓</span>Eyes Related Problems</div>
+   <div class="concern"><span class="check">✓</span>Stomach Related Problem</div>
+   <div class="concern"><span class="check">✓</span>Slip Disc</div>
+   <div class="concern"><span class="check">✓</span>Joint Pain</div>
+   <div class="concern"><span class="check">✓</span>Backache</div>
+   <div class="concern"><span class="check">✓</span>Sports Injuries</div>
+   <div class="concern"><span class="check">✓</span>Migraine</div>
+  </div>
+ </div>
+</section>
+
+
+
+<section class="section" id="gallery">
+ <div class="container">
+  <div class="section-head" style="margin-bottom:25px">
+   <div class="kicker">Therapy moments</div>
+   <h2 class="section-title">A glimpse of the wellness experience.</h2>
+   <p class="section-desc">A few subtle visuals complement the page without overwhelming the information.</p>
+  </div>
+  <div class="mini-gallery">
+   <figure>
+    <img src="https://ayurvedasharjah.ae/wp-content/uploads/2024/10/116562.jpg"
+         alt="Serene wellness space" loading="lazy">
+    <figcaption>Wellness ambience</figcaption>
+   </figure>
+   <figure>
+    <img src="https://cdn.shopify.com/s/files/1/0688/7201/1952/files/9042CDCC-23C9-4EF4-8746-7EBE433DEC0C.png?v=1757388898"
+         alt="Ayurvedic oil ritual" loading="lazy">
+    <figcaption>Acupressure</figcaption>
+   </figure>
+   <figure>
+    <img src="https://cdn.wyjatkowyprezent.pl/storage/photos/products/114709/68729.jpg?h=2000&w=2000"
+         alt="Spa stones & relaxation" loading="lazy">
+    <figcaption>Spa stones & relaxation</figcaption>
+   </figure>
+  </div>
+  <p style="margin-top:10px;color:var(--muted);font-size:10px">
+   Illustrative wellness imagery; these images are not photographs of the practice.
+  </p>
+ </div>
+</section>
+
+
+<section class="section credentials-section" id="about">
+ <div class="container">
+  <div class="section-head"><div class="kicker">Professional profile</div><h2 class="section-title">Focused on holistic wellness.</h2><p class="section-desc">The supplied advertisement identifies Vaani Bansal with training and certifications across acupressure, Panchkarma and Acuphysio.</p></div>
+  <div class="current-position">
+   <div class="position-icon">✚</div>
+   <div>
+    <div class="credential-num">CURRENT PROFESSIONAL ROLE</div>
+    <h3>Physiotherapist at Muzaffarnagar Medical College</h3>
+    <p>Currently practicing as a physiotherapist at Muzaffarnagar Medical College, bringing clinical physiotherapy experience alongside training in acupressure, Panchkarma and Acuphysio.</p>
+   </div>
+  </div>
+  <div class="credentials-grid">
+   <div class="credential"><div class="credential-num">01 / ACUPRESSURE</div><h3>Advance Master in Acupressure</h3><p>Credential presented on the original advertisement.</p></div>
+   <div class="credential"><div class="credential-num">02 / PANCHKARMA</div><h3>Certified Panchkarma Technician</h3><p>Credential presented on the original advertisement.</p></div>
+   <div class="credential"><div class="credential-num">03 / ACUPHYSIO</div><h3>Certified Acuphysio Therapist</h3><p>Credential presented on the original advertisement.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+  <div class="section-head"><div class="kicker">Frequently asked</div><h2 class="section-title">Before your consultation.</h2></div>
+  <div class="faq">
+   <details open><summary>What is the consultation fee?</summary><p>The advertisement lists the consultation fee as ₹200.</p></details>
+   <details><summary>What are the consultation timings?</summary><p>The advertisement lists the timing as 04 PM to 07 PM.</p></details>
+   <details><summary>Where is the practice located?</summary><p>134/7, Sector 7, D Block, Shastri Nagar, Meerut.</p></details>
+   <details><summary>How can I find the practice?</summary><p>Use the Google Maps section below for the listed address and directions to 134/7, Sector 7, D Block, Shastri Nagar, Meerut.</p></details>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>© <span id="year"></span> Vaani Bansal • Physiotherapist • Acupressure • Panchkarma • Acuphysio • Meerut</footer>
+
+<button class="top" id="top" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+
+
+<script>
+const nav=document.getElementById('nav'),topBtn=document.getElementById('top'),links=document.getElementById('links');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>20);topBtn.classList.toggle('show',scrollY>550)});
+function toggleMenu(){links.classList.toggle('open')}
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+document.querySelectorAll('.filter').forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+  const f=btn.dataset.filter;
+  document.querySelectorAll('.card').forEach(c=>c.style.display=(f==='all'||c.dataset.cat===f)?'':'none');
+ }
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
