@@ -115,7 +115,8 @@ footer{padding:35px 0;text-align:center;color:var(--muted);font-size:12px}
  .info-grid{grid-template-columns:1fr}.info{border-right:0;border-bottom:1px solid rgba(255,255,255,.14)}
 }
 @media(max-width:560px){
- .mini-gallery{grid-template-columns:1fr 1fr}.mini-gallery figure{height:130px}.mini-gallery figure:first-child{grid-column:span 2}
+ .mini-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .mini-gallery figure,.mini-gallery figure:first-child{grid-column:auto;height:135px;aspect-ratio:4/3}
  .therapy-grid,.credentials-grid,.concern-grid{grid-template-columns:1fr}
  .section{padding:70px 0}.visit{padding:35px 24px}.hero-card{padding:22px}
 }
@@ -304,7 +305,8 @@ footer{padding:35px 0;text-align:center;color:var(--muted);font-size:12px}
   }
 
   .mini-gallery figure {
-    height: 150px;
+    height: 145px;
+    aspect-ratio: 4 / 3;
   }
 }
 
@@ -478,17 +480,16 @@ footer{padding:35px 0;text-align:center;color:var(--muted);font-size:12px}
   }
 
   .mini-gallery {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
-  .mini-gallery figure {
-    height: 125px;
-    border-radius: 14px;
-  }
-
+  .mini-gallery figure,
   .mini-gallery figure:first-child {
-    grid-column: span 2;
+    grid-column: auto;
+    height: 135px;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
   }
 
   .mini-gallery figcaption {
@@ -554,6 +555,16 @@ footer{padding:35px 0;text-align:center;color:var(--muted);font-size:12px}
 
   .hero-symbol {
     height: 135px;
+  }
+
+  .mini-gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mini-gallery figure,
+  .mini-gallery figure:first-child {
+    height: 120px;
+    aspect-ratio: 4 / 3;
   }
 
   .section-title,
