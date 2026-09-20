@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Vaani ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --cream: #fff8f6;
+      --pink: #f7d7dc;
+      --dark-pink: #b8325a;
+      --text: #4a2431;
+      --soft: #fff0f2;
+      --gold: #d69b54;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255, 180, 195, 0.25), transparent 25%),
+        radial-gradient(circle at 90% 30%, rgba(218, 180, 220, 0.22), transparent 25%),
+        var(--cream);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ---------- Floating Hearts ---------- */
+
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 20px;
+      opacity: 0.5;
+      animation: floatUp linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: translateY(-110vh) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* ---------- Main ---------- */
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1050px;
+      margin: auto;
+      padding: 70px 25px 100px;
+      text-align: center;
+    }
+
+    .top-heart {
+      font-size: 42px;
+      margin-bottom: 15px;
+      animation: heartbeat 2s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.15);
+      }
+    }
+
+    .small-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 20px;
+      letter-spacing: 7px;
+      text-transform: uppercase;
+      color: var(--dark-pink);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(80px, 14vw, 160px);
+      line-height: 0.85;
+      font-weight: 600;
+      color: #5b2134;
+      margin-bottom: 25px;
+    }
+
+    .subtitle {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(32px, 5vw, 55px);
+      color: #8e3854;
+      margin-bottom: 30px;
+    }
+
+    .intro {
+      max-width: 650px;
+      margin: auto;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 23px;
+      line-height: 1.6;
+    }
+
+    /* ---------- Cards ---------- */
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin: 60px 0 45px;
+    }
+
+    .card {
+      padding: 32px 20px;
+      border-radius: 24px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card:nth-child(1) {
+      background: #ffe1e6;
+    }
+
+    .card:nth-child(2) {
+      background: #fff0d9;
+    }
+
+    .card:nth-child(3) {
+      background: #f9dfe8;
+    }
+
+    .card:nth-child(4) {
+      background: #eee2f7;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(100, 40, 60, 0.12);
+    }
+
+    .card-icon {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    /* ---------- Birthday Button ---------- */
+
+    .birthday-btn {
+      border: none;
+      outline: none;
+      background: #b8325a;
+      color: white;
+      padding: 18px 40px;
+      border-radius: 50px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 12px 25px rgba(184, 50, 90, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .birthday-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 18px 35px rgba(184, 50, 90, 0.3);
+    }
+
+    /* ---------- Message ---------- */
+
+    .message {
+      max-width: 700px;
+      margin: 60px auto 0;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 30px;
+      border: 1px solid rgba(184, 50, 90, 0.08);
+      display: none;
+      animation: fadeIn 1s ease;
+    }
+
+    .message.show {
+      display: block;
+    }
+
+    .message h2 {
+      font-family: "Great Vibes", cursive;
+      font-size: 45px;
+      color: var(--dark-pink);
+      margin-bottom: 20px;
+    }
+
+    .message p {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 23px;
+      line-height: 1.7;
+    }
+
+    .signature {
+      margin-top: 25px;
+      font-family: "Great Vibes", cursive;
+      font-size: 35px;
+      color: #8e3854;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ---------- Surprise ---------- */
+
+    .surprise {
+      margin-top: 55px;
+    }
+
+    .surprise-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    .notes {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .note {
+      width: 170px;
+      min-height: 130px;
+      padding: 25px 15px;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(80, 30, 50, 0.08);
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Great Vibes", cursive;
+      font-size: 23px;
+    }
+
+    .note:hover {
+      transform: rotate(-3deg) translateY(-5px);
+    }
+
+    /* ---------- Footer ---------- */
+
+    footer {
+      margin-top: 80px;
+      font-family: "Cormorant Garamond", serif;
+      letter-spacing: 5px;
+      font-size: 15px;
+      color: #a95b72;
+    }
+
+    /* ---------- Confetti ---------- */
+
+    .confetti {
+      position: fixed;
+      width: 9px;
+      height: 14px;
+      top: -20px;
+      z-index: 999;
+      pointer-events: none;
+      animation: confettiFall 3s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform:
+          translateY(110vh)
+          rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* ---------- Mobile ---------- */
+
+    @media (max-width: 800px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      h1 {
+        font-size: 90px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding-top: 45px;
+      }
+
+      .small-title {
+        font-size: 15px;
+        letter-spacing: 4px;
+      }
+
+      h1 {
+        font-size: 75px;
+      }
+
+      .subtitle {
+        font-size: 35px;
+      }
+
+      .intro {
+        font-size: 20px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: 150px;
+      }
+
+      .message {
+        padding: 25px 20px;
+      }
+
+      .message p {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Floating hearts -->
+  <div id="hearts"></div>
+
+  <main class="container">
+
+    <div class="top-heart">♡</div>
+
+    <div class="small-title">
+      Happy Birthday
+    </div>
+
+    <h1>Vaani</h1>
+
+    <div class="subtitle">
+      Here's to you, today and always ♡
+    </div>
+
+    <p class="intro">
+      May this year bring you more happiness, laughter,
+      peace and everything your heart wishes for.
+      You deserve all the good things in the world. ❤️
+    </p>
+
+
+    <!-- Four wishes -->
+
+    <section class="cards">
+
+      <div class="card">
+        <div class="card-icon">♡</div>
+        <h3>More Happiness</h3>
+        <p>
+          In all the little things
+          and the big moments.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">✦</div>
+        <h3>More Success</h3>
+        <p>
+          In everything you
+          choose to do.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🌸</div>
+        <h3>More Love</h3>
+        <p>
+          From the people
+          who truly matter.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">☺</div>
+        <h3>More You</h3>
+        <p>
+          Because the world is
+          better with you in it.
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- Button -->
+
+    <button class="birthday-btn" onclick="openBirthday()">
+      ♡ Happy Birthday, Vaani!
+    </button>
+
+
+    <!-- Hidden message -->
+
+    <section id="message" class="message">
+
+      <h2>For You ❤️</h2>
+
+      <p>
+        I wish I could be there with you today,
+        celebrating your birthday right beside you.
+        But even from miles away, I hope you know
+        that you're someone very special to me.
+        <br><br>
+
+        I hope this year gives you countless reasons
+        to smile, lots of beautiful memories,
+        and everything you've been wishing for.
+        <br><br>
+
+        And hopefully, this is one of the last birthdays
+        we have to celebrate through a screen.
+        Here's to many more birthdays together. ❤️
+      </p>
+
+      <div class="signature">
+        — Tanmay ❤️
+      </div>
+
+    </section>
+
+
+    <!-- Little surprise -->
+
+    <section class="surprise">
+
+      <div class="surprise-title">
+        A few tiny reminders...
+      </div>
+
+      <div class="notes">
+
+        <div class="note"
+             onclick="showNote(this, 'You deserve to be celebrated. ❤️')">
+          Tap me 💌
+        </div>
+
+        <div class="note"
+             onclick="showNote(this, 'You make ordinary days a little more fun. 😂❤️')">
+          One more 👀
+        </div>
+
+        <div class="note"
+             onclick="showNote(this, 'Yes, you are officially older today. Sorry. 😂')">
+          Important 😌
+        </div>
+
+        <div class="note"
+             onclick="showNote(this, 'And yes... I am still going to annoy you. ❤️')">
+          Very important 😂
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <footer>
+      TODAY · CELEBRATING · YOU · ♡
+    </footer>
+
+  </main>
+
+
+  <script>
+
+    /* --------------------------------
+       Floating Hearts
+    -------------------------------- */
+
+    const heartSymbols = ["♡", "♥", "❤", "💕"];
+
+    function createHeart() {
+
+      const heart = document.createElement("div");
+
+      heart.className = "heart";
+
+      heart.innerText =
+        heartSymbols[
+          Math.floor(Math.random() * heartSymbols.length)
+        ];
+
+      heart.style.left =
+        Math.random() * 100 + "vw";
+
+      heart.style.fontSize =
+        (14 + Math.random() * 18) + "px";
+
+      heart.style.animationDuration =
+        (6 + Math.random() * 7) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 13000);
+    }
+
+    setInterval(createHeart, 700);
+
+
+    /* --------------------------------
+       Birthday Button
+    -------------------------------- */
+
+    function openBirthday() {
+
+      const message =
+        document.getElementById("message");
+
+      message.classList.add("show");
+
+      message.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+      createConfetti();
+
+    }
+
+
+    /* --------------------------------
+       Confetti
+    -------------------------------- */
+
+    function createConfetti() {
+
+      const pieces = 120;
+
+      for (let i = 0; i < pieces; i++) {
+
+        const confetti =
+          document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.style.left =
+          Math.random() * 100 + "vw";
+
+        confetti.style.animationDelay =
+          Math.random() * 1.5 + "s";
+
+        confetti.style.background =
+          [
+            "#b8325a",
+            "#f4a6b8",
+            "#d69b54",
+            "#f7d7dc",
+            "#9b6aa0"
+          ][Math.floor(Math.random() * 5)];
+
+        confetti.style.transform =
+          `rotate(${Math.random() * 360}deg)`;
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 4500);
+      }
+    }
+
+
+    /* --------------------------------
+       Secret Notes
+    -------------------------------- */
+
+    function showNote(element, message) {
+
+      element.innerText = message;
+
+      element.style.background = "#fff0f2";
+
+      element.style.transform =
+        "rotate(-2deg) scale(1.04)";
+
+    }
+
+  </script>
+
+</body>
+</html>
