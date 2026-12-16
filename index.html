@@ -1,646 +1,591 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday Vaani ❤️</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<title>Little Moments, Endless Feelings ❤️</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 
-    :root {
-      --cream: #fff8f6;
-      --pink: #f7d7dc;
-      --dark-pink: #b8325a;
-      --text: #4a2431;
-      --soft: #fff0f2;
-      --gold: #d69b54;
-    }
+<style>
 
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 10% 20%, rgba(255, 180, 195, 0.25), transparent 25%),
-        radial-gradient(circle at 90% 30%, rgba(218, 180, 220, 0.22), transparent 25%),
-        var(--cream);
-      color: var(--text);
-      font-family: "DM Sans", sans-serif;
-      overflow-x: hidden;
-    }
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
-    /* ---------- Floating Hearts ---------- */
+body{
+  font-family:'Outfit',sans-serif;
+  color:#f3f4f6;
+  overflow-x:hidden;
 
-    .heart {
-      position: fixed;
-      bottom: -30px;
-      font-size: 20px;
-      opacity: 0.5;
-      animation: floatUp linear infinite;
-      pointer-events: none;
-      z-index: 1;
-    }
+  background:
+    radial-gradient(circle at top left, rgba(255,182,193,0.12), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(244,63,94,0.10), transparent 35%),
+    linear-gradient(135deg,#14070c,#2a0f18,#12070d);
 
-    @keyframes floatUp {
-      from {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-      }
+  min-height:100vh;
+  position:relative;
+}
 
-      15% {
-        opacity: 0.6;
-      }
+/* SMOKE */
 
-      100% {
-        transform: translateY(-110vh) rotate(25deg);
-        opacity: 0;
-      }
-    }
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
 
-    /* ---------- Main ---------- */
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.05), transparent 25%),
+    radial-gradient(circle at 80% 60%, rgba(255,255,255,0.04), transparent 30%);
 
-    .container {
-      position: relative;
-      z-index: 2;
-      max-width: 1050px;
-      margin: auto;
-      padding: 70px 25px 100px;
-      text-align: center;
-    }
+  filter:blur(80px);
 
-    .top-heart {
-      font-size: 42px;
-      margin-bottom: 15px;
-      animation: heartbeat 2s infinite;
-    }
+  animation:smokeMove 16s ease-in-out infinite alternate;
+}
 
-    @keyframes heartbeat {
-      0%, 100% {
-        transform: scale(1);
-      }
+@keyframes smokeMove{
+  from{
+    transform:translateY(0px);
+  }
 
-      50% {
-        transform: scale(1.15);
-      }
-    }
+  to{
+    transform:translateY(-20px);
+  }
+}
 
-    .small-title {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 20px;
-      letter-spacing: 7px;
-      text-transform: uppercase;
-      color: var(--dark-pink);
-      margin-bottom: 10px;
-    }
+/* FLOATING BLOBS */
 
-    h1 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(80px, 14vw, 160px);
-      line-height: 0.85;
-      font-weight: 600;
-      color: #5b2134;
-      margin-bottom: 25px;
-    }
+.smoke{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(90px);
+  z-index:-1;
+  opacity:0.12;
+}
 
-    .subtitle {
-      font-family: "Great Vibes", cursive;
-      font-size: clamp(32px, 5vw, 55px);
-      color: #8e3854;
-      margin-bottom: 30px;
-    }
+.smoke1{
+  width:220px;
+  height:220px;
+  background:#fb7185;
+  top:5%;
+  left:-10%;
+}
 
-    .intro {
-      max-width: 650px;
-      margin: auto;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 23px;
-      line-height: 1.6;
-    }
+.smoke2{
+  width:180px;
+  height:180px;
+  background:#f472b6;
+  bottom:5%;
+  right:-5%;
+}
 
-    /* ---------- Cards ---------- */
+/* HEADER */
 
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-      margin: 60px 0 45px;
-    }
+header{
+  padding:70px 24px 40px;
+  text-align:center;
+}
 
-    .card {
-      padding: 32px 20px;
-      border-radius: 24px;
-      min-height: 190px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      cursor: pointer;
-    }
+header h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;
+  line-height:1.2;
+  color:#fff1f2;
 
-    .card:nth-child(1) {
-      background: #ffe1e6;
-    }
+  text-shadow:
+    0 0 20px rgba(251,113,133,0.3);
+}
 
-    .card:nth-child(2) {
-      background: #fff0d9;
-    }
+header p{
+  margin-top:14px;
+  color:rgba(255,255,255,0.72);
+  font-size:0.95rem;
+  line-height:1.6;
+}
 
-    .card:nth-child(3) {
-      background: #f9dfe8;
-    }
+/* TIMELINE */
 
-    .card:nth-child(4) {
-      background: #eee2f7;
-    }
+.timeline{
+  position:relative;
+  width:100%;
+  padding:10px 18px 100px;
+}
 
-    .card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 15px 35px rgba(100, 40, 60, 0.12);
-    }
+/* CENTER LINE */
 
-    .card-icon {
-      font-size: 38px;
-      margin-bottom: 15px;
-    }
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:30px;
+  top:0;
+  width:2px;
+  height:100%;
 
-    .card h3 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 25px;
-      margin-bottom: 10px;
-    }
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255,255,255,0.15),
+      rgba(251,113,133,0.5),
+      rgba(255,255,255,0.1)
+    );
+}
 
-    .card p {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 18px;
-      line-height: 1.4;
-    }
+/* CARD */
 
-    /* ---------- Birthday Button ---------- */
+.card{
+  position:relative;
 
-    .birthday-btn {
-      border: none;
-      outline: none;
-      background: #b8325a;
-      color: white;
-      padding: 18px 40px;
-      border-radius: 50px;
-      font-family: "Cormorant Garamond", serif;
-      font-size: 24px;
-      cursor: pointer;
-      box-shadow: 0 12px 25px rgba(184, 50, 90, 0.25);
-      transition: all 0.3s ease;
-    }
+  margin-left:60px;
+  margin-bottom:28px;
 
-    .birthday-btn:hover {
-      transform: translateY(-4px) scale(1.03);
-      box-shadow: 0 18px 35px rgba(184, 50, 90, 0.3);
-    }
+  padding:24px;
 
-    /* ---------- Message ---------- */
+  border-radius:24px;
 
-    .message {
-      max-width: 700px;
-      margin: 60px auto 0;
-      padding: 40px;
-      background: rgba(255, 255, 255, 0.65);
-      border-radius: 30px;
-      border: 1px solid rgba(184, 50, 90, 0.08);
-      display: none;
-      animation: fadeIn 1s ease;
-    }
+  background:rgba(255,255,255,0.08);
 
-    .message.show {
-      display: block;
-    }
+  backdrop-filter:blur(18px);
 
-    .message h2 {
-      font-family: "Great Vibes", cursive;
-      font-size: 45px;
-      color: var(--dark-pink);
-      margin-bottom: 20px;
-    }
+  border:1px solid rgba(255,255,255,0.08);
 
-    .message p {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 23px;
-      line-height: 1.7;
-    }
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.35);
 
-    .signature {
-      margin-top: 25px;
-      font-family: "Great Vibes", cursive;
-      font-size: 35px;
-      color: #8e3854;
-    }
+  opacity:0;
+  transform:translateY(40px);
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
 
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+/* TIMELINE DOT */
 
-    /* ---------- Surprise ---------- */
+.card::before{
+  content:"";
+  position:absolute;
 
-    .surprise {
-      margin-top: 55px;
-    }
+  width:14px;
+  height:14px;
 
-    .surprise-title {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 30px;
-      margin-bottom: 20px;
-    }
+  border-radius:50%;
 
-    .notes {
-      display: flex;
-      justify-content: center;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
+  background:#fb7185;
 
-    .note {
-      width: 170px;
-      min-height: 130px;
-      padding: 25px 15px;
-      background: #fff;
-      border-radius: 15px;
-      box-shadow: 0 8px 25px rgba(80, 30, 50, 0.08);
-      cursor: pointer;
-      transition: 0.3s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "Great Vibes", cursive;
-      font-size: 23px;
-    }
+  left:-38px;
+  top:30px;
 
-    .note:hover {
-      transform: rotate(-3deg) translateY(-5px);
-    }
+  box-shadow:
+    0 0 15px rgba(251,113,133,0.7);
+}
 
-    /* ---------- Footer ---------- */
+.card.show{
+  opacity:1;
+  transform:translateY(0);
+}
 
-    footer {
-      margin-top: 80px;
-      font-family: "Cormorant Garamond", serif;
-      letter-spacing: 5px;
-      font-size: 15px;
-      color: #a95b72;
-    }
+/* TEXT */
 
-    /* ---------- Confetti ---------- */
+.date{
+  font-size:0.72rem;
+  letter-spacing:0.5px;
+  color:#fda4af;
+  margin-bottom:10px;
+}
 
-    .confetti {
-      position: fixed;
-      width: 9px;
-      height: 14px;
-      top: -20px;
-      z-index: 999;
-      pointer-events: none;
-      animation: confettiFall 3s linear forwards;
-    }
+.card h3{
+  font-family:'Playfair Display',serif;
+  color:#fff1f2;
+  font-size:1.35rem;
+  margin-bottom:14px;
+  line-height:1.4;
+}
 
-    @keyframes confettiFall {
-      to {
-        transform:
-          translateY(110vh)
-          rotate(720deg);
-        opacity: 0;
-      }
-    }
+.card p{
+  color:rgba(255,255,255,0.78);
+  line-height:1.9;
+  font-size:0.96rem;
+}
 
-    /* ---------- Mobile ---------- */
+/* FINAL SECTION */
 
-    @media (max-width: 800px) {
-      .cards {
-        grid-template-columns: repeat(2, 1fr);
-      }
+.final{
+  text-align:center;
+  padding:40px 22px 120px;
+}
 
-      h1 {
-        font-size: 90px;
-      }
-    }
+.final h2{
+  font-size:1.8rem;
+  line-height:1.5;
+  color:#fff1f2;
 
-    @media (max-width: 520px) {
-      .container {
-        padding-top: 45px;
-      }
+  text-shadow:
+    0 0 15px rgba(251,113,133,0.3);
+}
 
-      .small-title {
-        font-size: 15px;
-        letter-spacing: 4px;
-      }
+.reveal-btn{
+  margin-top:24px;
 
-      h1 {
-        font-size: 75px;
-      }
+  border:none;
+  outline:none;
 
-      .subtitle {
-        font-size: 35px;
-      }
+  padding:15px 28px;
 
-      .intro {
-        font-size: 20px;
-      }
+  border-radius:999px;
 
-      .cards {
-        grid-template-columns: 1fr;
-      }
+  color:white;
 
-      .card {
-        min-height: 150px;
-      }
+  font-size:0.95rem;
+  font-weight:500;
 
-      .message {
-        padding: 25px 20px;
-      }
+  cursor:pointer;
 
-      .message p {
-        font-size: 20px;
-      }
-    }
-  </style>
+  background:
+    linear-gradient(
+      135deg,
+      rgba(251,113,133,0.95),
+      rgba(244,63,94,0.85)
+    );
+
+  box-shadow:
+    0 8px 30px rgba(244,63,94,0.35);
+
+  transition:0.3s ease;
+}
+
+.reveal-btn:active{
+  transform:scale(0.96);
+}
+
+.letter{
+  margin-top:30px;
+
+  background:rgba(255,255,255,0.08);
+
+  border:1px solid rgba(255,255,255,0.08);
+
+  border-radius:24px;
+
+  padding:28px;
+
+  line-height:2;
+
+  color:rgba(255,255,255,0.85);
+
+  backdrop-filter:blur(16px);
+
+  opacity:0;
+
+  transform:translateY(20px);
+
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
+}
+
+.letter.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* HEARTS */
+
+.heart{
+  position:fixed;
+  bottom:-20px;
+  pointer-events:none;
+  opacity:0.5;
+
+  animation:floatUp 8s linear infinite;
+}
+
+@keyframes floatUp{
+  to{
+    transform:translateY(-110vh);
+    opacity:0;
+  }
+}
+
+/* DESKTOP */
+
+@media(min-width:900px){
+
+  header h1{
+    font-size:4rem;
+  }
+
+  .timeline{
+    max-width:800px;
+    margin:auto;
+  }
+
+  .card{
+    margin-left:90px;
+  }
+
+  .timeline::before{
+    left:45px;
+  }
+
+  .card::before{
+    left:-52px;
+  }
+}
+
+</style>
 </head>
 
 <body>
 
-  <!-- Floating hearts -->
-  <div id="hearts"></div>
+<div class="smoke smoke1"></div>
+<div class="smoke smoke2"></div>
 
-  <main class="container">
+<header>
 
-    <div class="top-heart">♡</div>
+  <h1>Little Moments,<br>Endless Feelings ❤️</h1>
 
-    <div class="small-title">
-      Happy Birthday
-    </div>
+  <p>
+    Some memories become stories.<br>
+    Some stories become home ✨
+  </p>
 
-    <h1>Vaani</h1>
+</header>
 
-    <div class="subtitle">
-      Here's to you, today and always ♡
-    </div>
+<section class="timeline">
 
-    <p class="intro">
-      May this year bring you more happiness, laughter,
-      peace and everything your heart wishes for.
-      You deserve all the good things in the world. ❤️
+  <!-- CARD -->
+  <div class="card">
+    <div class="date">📅 Feb 14, 2026 • first meeting</div>
+    <h3>It started here ✨</h3>
+
+    <p>
+      I can’t forget this day ❤️ — it feels like ages ago ⏳.
+      Strange how the person I was most nervous around 😅
+      slowly became the one I feel happiest with 😊.
+    </p>
+  </div>
+
+  <!-- CARD -->
+  <div class="card">
+    <div class="date">📅 Mar 4, 2026 • Holi + first call</div>
+
+    <h3>That Holi day 🎨📞</h3>
+
+    <p>
+      The day I wished you Holi for the first time…
+      and we had our very first call.
+      Something about that day just felt right 😊.
+    </p>
+  </div>
+  
+  <div class="card">
+    <div class="date">📅 Mar 8, 2026 • first text</div>
+    <h3>That first message 💬</h3>
+
+    <p>
+      I remember this clearly 🧠 —
+      I had no idea you were talking about India winning the match 🏏,
+      but I liked that you were the one who texted first 😊📩.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="date">📅 Mar 15, 2026 • it became real</div>
+    <h3>It became real 🤍</h3>
+
+    <p>
+      A big day for us 🎉 —
+      the day it all started to feel a little more real…
+      we were rokafied 💫.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="date">📅 Mar 16, 2026 • first date</div>
+    <h3>Hotel Broadway 🍽️</h3>
+
+    <p>
+      A little awkward 😅, a little quiet 🤐… but nice in its own way 🙂.
+      And then our first kulfi together 🍨❤️.
+      You offered me your pineapple kulfi 🍍 — I was too clueless 😬 to return the gesture.
+      Still regret that a little 😅.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="date">📅 Mar 19, 2026 • your first visit</div>
+    <h3>The yellow dress 🌼</h3>
+
+    <p>
+      That yellow dress 💛.
+      You looked effortlessly beautiful. 
+      Some moments stay in your head longer than they should… that was one of them ❤️
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="date">📅 Mar 21, 2026 • first call</div>
+    <h3>54 seconds 📞</h3>
+
+    <p>
+      I still remember that 54-second call ⏱️…
+      probably the most awkward 😅 I’ve ever been.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="date">📅 Mar 31, 2026 • our constitution</div>
+    <h3>Our little republic 📝</h3>
+
+    <p>
+      The day we wrote our own little constitution 📜…
+      and somehow made our own Republic Day 🇮🇳✨.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="date">📅 Apr 4, 2026 • I said it</div>
+    <h3>Saying it out loud 💭</h3>
+
+    <p>
+      One of the most nervous moments 😬 for me —
+      telling you I like talking to you 😊.
+      It just felt right 💫.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="date">📅 Apr 9, 2026 • video call</div>
+    <h3>That short video call 🎥</h3>
+
+    <p>
+      I don’t remember much of what we talked about 😅…
+      but I do remember not wanting to cut the call 😊
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="date">📅 Apr 10, 2026 • best compliment</div>
+    <h3>You called me cute 😊</h3>
+
+    <p>
+      Safe to say I was on top of the world 🌍✨.
+      Still one of my favorite compliments 💬,
+      from one of my favourite person 😊. 
+      Pretty sure I replayed that moment in my head way more than necessary 😅✨
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="date">📅 Apr 20, 2026 • your big win</div>
+    <h3>A proud moment 🎉</h3>
+
+    <p>
+      The day you got your job 💼✨.
+      I don’t think I’ve ever felt this happy for someone else 😊.
+      You truly deserved it 🤍.
+    </p>
+  </div>
+  
+  <div class="card">
+    <div class="date">📅 May 20, 2026 • A small promotion</div>
+    <h3>This one felt earned 💫</h3>
+
+    <p>
+      Somewhere between “us” happening ✨
+and life moving fast… I became Senior Software Developer 😊🚀
+    </p>
+  </div>
+
+  <!-- ADD ALL YOUR OTHER CARDS HERE -->
+
+</section>
+
+<section class="final">
+
+  <h2>Wait… one more thing 💌</h2>
+
+  <button class="reveal-btn" onclick="revealLetter()">
+    Click Me
+  </button>
+
+  <div class="letter" id="letter">
+
+    <p>
+      I didn’t expect any of this…
+      but I’m really glad I get to go through it with you 😊.
+      <br><br>
+      And that feels nice 🤍.
     </p>
 
+  </div>
 
-    <!-- Four wishes -->
+</section>
 
-    <section class="cards">
+<script>
 
-      <div class="card">
-        <div class="card-icon">♡</div>
-        <h3>More Happiness</h3>
-        <p>
-          In all the little things
-          and the big moments.
-        </p>
-      </div>
+/* REVEAL */
 
-      <div class="card">
-        <div class="card-icon">✦</div>
-        <h3>More Success</h3>
-        <p>
-          In everything you
-          choose to do.
-        </p>
-      </div>
+const cards = document.querySelectorAll('.card');
 
-      <div class="card">
-        <div class="card-icon">🌸</div>
-        <h3>More Love</h3>
-        <p>
-          From the people
-          who truly matter.
-        </p>
-      </div>
+const observer = new IntersectionObserver(entries => {
 
-      <div class="card">
-        <div class="card-icon">☺</div>
-        <h3>More You</h3>
-        <p>
-          Because the world is
-          better with you in it.
-        </p>
-      </div>
+  entries.forEach(entry => {
 
-    </section>
-
-
-    <!-- Button -->
-
-    <button class="birthday-btn" onclick="openBirthday()">
-      ♡ Happy Birthday, Vaani!
-    </button>
-
-
-    <!-- Hidden message -->
-
-    <section id="message" class="message">
-
-      <h2>For You ❤️</h2>
-
-      <p>
-        I wish I could be there with you today,
-        celebrating your birthday right beside you.
-        But even from miles away, I hope you know
-        that you're someone very special to me.
-        <br><br>
-
-        I hope this year gives you countless reasons
-        to smile, lots of beautiful memories,
-        and everything you've been wishing for.
-        <br><br>
-
-        And hopefully, this is one of the last birthdays
-        we have to celebrate through a screen.
-        Here's to many more birthdays together. ❤️
-      </p>
-
-      <div class="signature">
-        — Tanmay ❤️
-      </div>
-
-    </section>
-
-
-    <!-- Little surprise -->
-
-    <section class="surprise">
-
-      <div class="surprise-title">
-        A few tiny reminders...
-      </div>
-
-      <div class="notes">
-
-        <div class="note"
-             onclick="showNote(this, 'You deserve to be celebrated. ❤️')">
-          Tap me 💌
-        </div>
-
-        <div class="note"
-             onclick="showNote(this, 'You make ordinary days a little more fun. 😂❤️')">
-          One more 👀
-        </div>
-
-        <div class="note"
-             onclick="showNote(this, 'Yes, you are officially older today. Sorry. 😂')">
-          Important 😌
-        </div>
-
-        <div class="note"
-             onclick="showNote(this, 'And yes... I am still going to annoy you. ❤️')">
-          Very important 😂
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <footer>
-      TODAY · CELEBRATING · YOU · ♡
-    </footer>
-
-  </main>
-
-
-  <script>
-
-    /* --------------------------------
-       Floating Hearts
-    -------------------------------- */
-
-    const heartSymbols = ["♡", "♥", "❤", "💕"];
-
-    function createHeart() {
-
-      const heart = document.createElement("div");
-
-      heart.className = "heart";
-
-      heart.innerText =
-        heartSymbols[
-          Math.floor(Math.random() * heartSymbols.length)
-        ];
-
-      heart.style.left =
-        Math.random() * 100 + "vw";
-
-      heart.style.fontSize =
-        (14 + Math.random() * 18) + "px";
-
-      heart.style.animationDuration =
-        (6 + Math.random() * 7) + "s";
-
-      document.body.appendChild(heart);
-
-      setTimeout(() => {
-        heart.remove();
-      }, 13000);
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
     }
 
-    setInterval(createHeart, 700);
+  });
 
+},{
+  threshold:0.15
+});
 
-    /* --------------------------------
-       Birthday Button
-    -------------------------------- */
+cards.forEach(card => observer.observe(card));
 
-    function openBirthday() {
+/* LETTER */
 
-      const message =
-        document.getElementById("message");
+function revealLetter(){
 
-      message.classList.add("show");
+  document
+    .getElementById('letter')
+    .classList.add('show');
+}
 
-      message.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-      });
+/* FLOATING HEARTS */
 
-      createConfetti();
+setInterval(() => {
 
-    }
+  const heart = document.createElement('div');
 
+  heart.classList.add('heart');
 
-    /* --------------------------------
-       Confetti
-    -------------------------------- */
+  const symbols = ['✦','♥','❥'];
 
-    function createConfetti() {
+  heart.innerText =
+    symbols[Math.floor(Math.random()*symbols.length)];
 
-      const pieces = 120;
+  heart.style.left =
+    Math.random()*100 + 'vw';
 
-      for (let i = 0; i < pieces; i++) {
+  heart.style.fontSize =
+    (Math.random()*14 + 10) + 'px';
 
-        const confetti =
-          document.createElement("div");
+  document.body.appendChild(heart);
 
-        confetti.className = "confetti";
+  setTimeout(() => {
+    heart.remove();
+  },8000);
 
-        confetti.style.left =
-          Math.random() * 100 + "vw";
+},1600);
 
-        confetti.style.animationDelay =
-          Math.random() * 1.5 + "s";
-
-        confetti.style.background =
-          [
-            "#b8325a",
-            "#f4a6b8",
-            "#d69b54",
-            "#f7d7dc",
-            "#9b6aa0"
-          ][Math.floor(Math.random() * 5)];
-
-        confetti.style.transform =
-          `rotate(${Math.random() * 360}deg)`;
-
-        document.body.appendChild(confetti);
-
-        setTimeout(() => {
-          confetti.remove();
-        }, 4500);
-      }
-    }
-
-
-    /* --------------------------------
-       Secret Notes
-    -------------------------------- */
-
-    function showNote(element, message) {
-
-      element.innerText = message;
-
-      element.style.background = "#fff0f2";
-
-      element.style.transform =
-        "rotate(-2deg) scale(1.04)";
-
-    }
-
-  </script>
+</script>
 
 </body>
 </html>
